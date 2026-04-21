@@ -33,7 +33,37 @@ namespace Snake
             timer.Tick += Update;
             timer.Start();
 
-            //this.KeyDown += Input;
+            this.KeyDown += Input;
+        }
+
+        void Input(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Up && dy == 0)
+            {
+                dx = 0; dy = -1;
+            }
+            else if (e.KeyCode == Keys.Down && dy == 0)
+            {
+                dx = 0; dy = 1;
+            }
+            else if (e.KeyCode == Keys.Left && dx == 0)
+            {
+                dx = -1; dy = 0;
+            }
+            else if (e.KeyCode == Keys.Right && dx == 0)
+            {
+                dx = 1; dy = 0;
+            }
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+
+            foreach (var s in snake)
+                g.FillRectangle(Brushes.Green, s.X * cellSize, s.Y * cellSize, cellSize, cellSize);
+
+            g.FillRectangle(Brushes.Red, food.X * cellSize, food.Y * cellSize, cellSize, cellSize);
         }
 
         void Update(object sender, EventArgs e)
