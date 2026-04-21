@@ -10,6 +10,10 @@ namespace Snake
         int cellSize = 20;
         int width = 20;
         int height = 20;
+        int dx = 1;
+        int dy = 0;
+
+        System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
 
         List<Point> snake = new List<Point>();
         Point food;
@@ -24,6 +28,36 @@ namespace Snake
 
             snake.Add(new Point(10, 10));
             SpawnFood();
+
+            timer.Interval = 100;
+            timer.Tick += Update;
+            timer.Start();
+
+            //this.KeyDown += Input;
+        }
+
+        void Update(object sender, EventArgs e)
+        {
+            Point head = snake[0];
+            Point newHead = new Point(head.X + dx, head.Y + dy);
+
+            if (newHead.X < 0 || newHead.Y < 0 ||
+                newHead.X >= width || newHead.Y >= height ||
+                snake.Contains(newHead))
+            {
+                timer.Stop();
+                MessageBox.Show("Game Over");
+                return;
+            }
+
+            snake.Insert(0, newHead);
+
+            if (newHead == food)
+                SpawnFood();
+            else
+                snake.RemoveAt(snake.Count - 1);
+
+            Invalidate();
         }
 
         void SpawnFood()
